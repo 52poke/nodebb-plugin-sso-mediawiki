@@ -1,29 +1,27 @@
-# NodeBB OAuth SSO for MediaWiki
+# MediaWiki sign-in for NodeBB
 
-[![NPM version](https://img.shields.io/npm/v/nodebb-plugin-sso-mediawiki.svg)](https://npmjs.org/package/nodebb-plugin-sso-mediawiki)
+This plugin adapts [NodeBB’s OAuth SSO plugin](https://github.com/julianlam/nodebb-plugin-sso-oauth) for MediaWiki OAuth 1.0a. It supports NodeBB 4.17.3 and later 4.x releases.
 
-This plugin is a fork of [nodebb-plugin-sso-oauth](https://github.com/julianlam/nodebb-plugin-sso-oauth) to work with [MediaWiki](https://www.mediawiki.org/).
+## Configuration
 
-## Usage
+1. Enable [Extension:OAuth](https://www.mediawiki.org/wiki/Extension:OAuth) on the wiki.
+2. Register an OAuth 1.0a consumer with the callback `https://YOUR_NODEBB_HOST/auth/wiki/callback`. Grant the consumer access to the user's email address if you want to link existing forum accounts by confirmed email.
+3. Install and activate `nodebb-plugin-sso-mediawiki`. Add the consumer credentials and the wiki script directory to NodeBB’s private `config.json`.
 
-Please install [Extension:OAuth](https://www.mediawiki.org/wiki/Extension:OAuth) on your MediaWiki installation first.
-
-You'll also need to propose and authorize a OAuth application with MediaWiki. The `callback` URL should be `https://YOUR_NODEBB_HOST/auth/wiki/callback`.
-
-After install this plugin, please modify the `config.json` of your NodeBB, or use environment variables instead:
-
-```
+```json
 {
-    ...
-    "oauth": {
-        "root": "your mediawiki script path, eg: https://en.wikipedia.org/w/",
-        "key": "your consumer key",
-        "secret": "your consumer secret"
-    }
-    ...
+  "oauth": {
+    "root": "https://wiki.example.org/w/",
+    "key": "consumer key",
+    "secret": "consumer secret"
+  }
 }
 ```
 
-## See also
+Rebuild NodeBB and restart it. The login and registration buttons stay hidden when any of these settings are missing.
 
-Please see [nodebb-plugin-sso-oauth](https://github.com/julianlam/nodebb-plugin-sso-oauth) to configurate with OAuth provider other than MediaWiki.
+## Account linking
+
+The plugin checks the existing `wikiId:uid` mapping first. Only email addresses confirmed by MediaWiki can link to an existing forum account. New registrations follow NodeBB’s approval settings. An applicant waiting for approval can sign in after a moderator accepts the registration.
+
+The optional `oauth.name` setting defaults to `wiki`. It determines both the callback path and the account mapping keys. Keep the existing value when upgrading.

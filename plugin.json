@@ -1,13 +1,12 @@
 {
   "id": "nodebb-plugin-sso-mediawiki",
   "hooks": [
-    {
-      "hook": "filter:auth.init",
-      "method": "strategy"
-    },
-    {
-      "hook": "static:user.delete",
-      "method": "remove"
-    }
-  ]
+    { "hook": "filter:auth.init", "method": "getStrategy" },
+    { "hook": "filter:user.create", "method": "filterUserCreate" },
+    { "hook": "action:user.create", "method": "actionUserCreate" },
+    { "hook": "filter:user.getRegistrationQueue", "method": "filterUserGetRegistrationQueue" },
+    { "hook": "static:user.delete", "method": "deleteUserData" }
+  ],
+  "languages": "languages",
+  "defaultLang": "en-GB"
 }
