@@ -5,7 +5,7 @@
   "main": "library.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mudkipme/nodebb-plugin-sso-mediawiki.git"
+    "url": "git+https://github.com/52poke/nodebb-plugin-sso-mediawiki.git"
   },
   "keywords": [
     "nodebb",
@@ -21,9 +21,9 @@
     "name": "Mudkip",
     "email": "i@mudkip.me"
   },
-  "license": "MIT",
+  "license": "BSD-2-Clause",
   "bugs": {
-    "url": "https://github.com/mudkipme/nodebb-plugin-sso-mediawiki/issues"
+    "url": "https://github.com/52poke/nodebb-plugin-sso-mediawiki/issues"
   },
   "nbbpm": {
     "compatibility": "^4.17.3"
@@ -41,5 +41,11 @@
   "devDependencies": {
     "eslint": "^10.7.0",
     "eslint-config-nodebb": "^2.0.3"
-  }
+  },
+  "homepage": "https://github.com/52poke/nodebb-plugin-sso-mediawiki#readme",
+  "files": [
+    "languages",
+    "library.js",
+    "plugin.json"
+  ]
 }
